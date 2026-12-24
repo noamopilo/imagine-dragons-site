@@ -1,35 +1,77 @@
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    color: #ffffff;
-    background: #0e0e13;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  background: #0e0e13;
 }
 
 header {
-    padding: 25px;
-    text-align: center;
-    background: #222e2a;
-    border-bottom: 3px solif #ff4d00;
+  padding: 25px;
+  text-align: center;
+  background: #222e2a;
+  border-bottom: 3px solid #ff4d00;
 }
 
 nav {
-    margin-top: 12px;
+  margin-top: 12px;
 }
 
 nav a {
-    text-decoration: none;
-    margin: 0 12px;
-    color: #ff6a3d;
+  text-decoration: none;
+  margin: 0 12px;
+  color: #ff6a3d;
 }
 
 section {
-    margin-left: 20px;
-    margin-right: 20px;
-    padding: 25px;
-    background: #222e2a;
-    border-radius: 12px;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding: 25px;
+  background: #222e2a;
+  border-radius: 12px;
 }
 
-li {
-    margin: 8px 0;
+.band-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.member {
+  padding: 20px;
+  text-align: center;
+  background: #22222d;
+  border-radius: 10px;
+}
+
+.member h3 {
+  margin-top: 10px;
+  color: #ff6a3d;
+}
+
+.member img {
+  border-radius: 10%;
+}
+
+.album-scroll {
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 10px 0 20px;
+}
+
+.album {
+  flex: 0 0 180px;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.disk {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 10px;
+  border: 4px solid #22222d;
+  border-radius: 50%;
+  object-fit: cover;
 }
