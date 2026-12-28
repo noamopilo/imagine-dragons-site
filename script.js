@@ -30,3 +30,23 @@ albumScroll.onkeydown = function (event) {
     scrollAlbums(event.key === "ArrowRight" ? 1 : -1);
   }
 };
+
+let wheelLocked = false;
+
+albumScroll.addEventListener(
+  "wheel",
+  (event) => {
+    const delta = event.deltaX != 0 ? event.deltaX : event.deltaY;
+
+    if (delta === 0) return;
+    event.preventDefault();
+    if (wheelLocked) return;
+
+    wheelLocked = true;
+    scrollAlbums(delta > 0 ? 1 : -1);
+    setTimeout(() => {
+      wheelLocked = false;
+    }, 300);
+  },
+  { passive: false },
+);

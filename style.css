@@ -12,8 +12,8 @@ body {
 header {
   padding: 25px;
   text-align: center;
-  background: #222e2a;
-  border-bottom: 3px solid #ff4d00;
+  background: #222e2adc;
+  border-bottom: 3px solid #ff4d0098;
 }
 
 nav {
@@ -30,7 +30,7 @@ section {
   margin-left: 20px;
   margin-right: 20px;
   padding: 25px;
-  background: #222e2a;
+  background: #222e2adc;
   border-radius: 12px;
 }
 
@@ -130,3 +130,36 @@ section {
   align-items: center;
   gap: 16px;
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+  background-image:
+    radial-gradient(circle, #ff6a3d 1px, transparent 2px),
+    radial-gradient(circle, #ffffff 1px, transparent 2px);
+  background-size:
+    80px 80px,
+    130px 130px;
+  animation: particles 20s linear infinite;
+}
+
+header,
+section,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes particles {
+  to {
+    background-position:
+      80px 80px,
+      130px 130px;
+  }
+}
+
