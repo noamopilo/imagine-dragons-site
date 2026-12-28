@@ -45,19 +45,21 @@
     <br />
     <section id="albums">
       <h2>Albums</h2>
-      <div class="album-scroll">
+      <div class="album-carousel">
+      <button id="album-prev" type="button">←</button>
+      <div class="album-scroll" tabindex="0">
         <article class="album">
-          <img src="images/night visions.png" class="disk">
+          <img src="images/night visions.png" class="disk" />
           <h3>Night Visions</h3>
           <p>2012</p>
         </article>
         <article class="album">
-          <img src="images/smoke-mirrors.png" class="disk">
+          <img src="images/smoke-mirrors.png" class="disk" />
           <h3>Smoke + Mirrors</h3>
           <p>2015</p>
         </article>
         <article class="album">
-          <img src="images/evolve.png" class="disk">
+          <img src="images/evolve.png" class="disk" />
           <h3>Evolve</h3>
           <p>2017</p>
         </article>
@@ -67,21 +69,54 @@
           <p>2018</p>
         </article>
         <article class="album">
-          <img src="images/mercury1.png" class="disk">
+          <img src="images/mercury1.png" class="disk" />
           <h3>Mercury - Act 1</h3>
           <p>2021</p>
         </article>
         <article class="album">
-          <img src="images/mercury2.png" class="disk">
+          <img src="images/mercury2.png" class="disk" />
           <h3>Mercury - Act 2</h3>
           <p>2022</p>
         </article>
         <article class="album">
-          <img src="images/Loom.png" class="disk">
+          <img src="images/Loom.png" class="disk" />
           <h3>Loom</h3>
           <p>2024</p>
         </article>
+        <article class="album">
+          <img src="images/speak-to-me.png" class="disk" />
+          <h3>(EP) Speak to Me</h3>
+          <p>2008/2009</p>
+        </article>
+        <article class="album">
+          <img src="images/imagine-dragons-ep.png" class="disk" />
+          <h3>(EP) Imagine Dragons EP</h3>
+          <p>2009</p>
+        </article>
+        <article class="album">
+          <img src="images/hell-and-silence.png" class="disk" />
+          <h3>(EP) Hell and Silence</h3>
+          <p>2010</p>
+        </article>
+        <article class="album">
+          <img src="images/its-time.png" class="disk" />
+          <h3>(EP) It's Time</h3>
+          <p>2011</p>
+        </article>
+        <article class="album">
+          <img src="images/continued-silence.png" class="disk" />
+          <h3>(EP) Continued Silence</h3>
+          <p>2012</p>
+        </article>
+        <article class="album">
+          <img src="images/shots.png" class="disk" />
+          <h3>(EP) Shots</h3>
+          <p>2015</p>
+        </article>
+      </div>
+      <button id="album-next" type="button">→</button>
       </div>
     </section>
   </body>
+  <script src="script.js"></script>
 </html>
