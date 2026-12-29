@@ -9,11 +9,14 @@ body {
   background: #0e0e13;
 }
 
-header {
+#header {
   padding: 25px;
   text-align: center;
-  background: #222e2adc;
+  background: #222e2af5;
   border-bottom: 3px solid #ff4d0098;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 nav {
@@ -256,4 +259,8 @@ img {
 
 #closeDialog:hover {
   background: #ff4d00;
+}
+
+a {
+  color: aliceblue;
 }

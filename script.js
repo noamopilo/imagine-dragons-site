@@ -78,7 +78,6 @@ document.querySelectorAll(".album").forEach((album) => {
 
 document.getElementById("closeDialog").addEventListener("click", () => {
   dialog.close();
-  embed.src = "";
 });
 
 (async () => {
