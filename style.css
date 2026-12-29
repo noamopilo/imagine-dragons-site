@@ -243,3 +243,17 @@ img {
   border: 0;
   border-radius: 10px;
 }
+
+#closeDialog {
+  background: #ff6a3d;
+  border: none;
+  margin-bottom: 15px;
+  height: 30px;
+  width: 30px;
+  font-size: 15px;
+  border-radius: 15px;
+}
+
+#closeDialog:hover {
+  background: #ff4d00;
+}

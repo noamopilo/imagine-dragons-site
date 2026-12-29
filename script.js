@@ -80,3 +80,52 @@ document.getElementById("closeDialog").addEventListener("click", () => {
   dialog.close();
   embed.src = "";
 });
+
+(async () => {
+  const clean = (text) =>
+    text
+      .replace(/\(.*?\)|\[.*?\]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+  const res = await fetch(
+    "https://itunes.apple.com/search?entity=song&limit=200&term=Imagine+Dragons",
+  );
+  const data = await res.json();
+
+  document.querySelectorAll("#songs .album").forEach((song) => {
+    const title = clean(song.querySelector("h3").textContent);
+    const matches = data.results
+      .filter((r) => r.artistName.includes("Imagine Dragons"))
+      .filter((r) => clean(r.trackName) === title)
+      .sort((a, b) => a.trackName.length - b.trackName.length);
+    const single = matches.find((r) => r.collectionName?.endsWith("- Single"));
+    const hit = single || matches[0];
+
+    if (hit) {
+      song.querySelector("img").src = hit.artworkUrl100.replace(
+        "100x100",
+        "600x600",
+      );
+    }
+  });
+})();
+
+(async () => {
+  const clean = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const res = await fetch(
+    "https://itunes.apple.com/search?entity=album&limit=200&term=Imagine+Dragons",
+  );
+  const data = await res.json();
+
+  document.querySelectorAll("#albums .album").forEach((album) => {
+    const title = album.querySelector("h3").textContent.replace("(EP) ", "");
+    const matches = data.results
+      .filter((r) => clean(r.collectionName).startsWith(clean(title)))
+      .sort((a, b) => a.collectionName.length - b.collectionName.length);
+
+    if (matches.length) {
+      const url = matches[0].artworkUrl100.replace("100x100", "600x600");
+      album.querySelector("img").src = url;
+    }
+  });
+})();
