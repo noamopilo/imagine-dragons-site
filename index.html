@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:title" content="Imagine Dragons site" />
+    <meta
+      property="og:description"
+      content="About, albums, songs, and music player"
+    />
+    <meta property="og:type" content="website" />
     <title>Imagine Dragons</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -21,12 +27,22 @@
     <section id="bio" class="section">
       <h2>About</h2>
       <p>
-        Imagine Dragons is an American pop rockband that bagan in 2008 and is based in Las Vegas. Their first song, "It's Time", was released in February 2012. They were on the top of various charts and rankings around the world. <a href="https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Imagine_Dragons">See all their awards</a>. They blur the lines between pop and rock and have been described as pop rock. <a href="https://en.wikipedia.org/wiki/Imagine_Dragons">See more</a>.
+        Imagine Dragons is an American pop rockband that bagan in 2008 and is
+        based in Las Vegas. Their first song, "It's Time", was released in
+        February 2012. They were on the top of various charts and rankings
+        around the world.
+        <a
+          href="https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Imagine_Dragons"
+          >See all their awards</a
+        >. They blur the lines between pop and rock and have been described as
+        pop rock.
+        <a href="https://en.wikipedia.org/wiki/Imagine_Dragons">See more</a>.
       </p>
     </section>
     <br />
     <section id="members" class="section">
       <h2>Members</h2>
+      <p>Current members</p>
       <div class="band-grid">
         <article class="member">
           <img src="images/dan.png" alt="Dan Reynolds" />
@@ -48,6 +64,7 @@
     <br />
     <section id="albums" class="section">
       <h2>Albums</h2>
+      <p>Click on an album to see songs and listen to it</p>
       <div class="album-carousel">
         <button id="album-prev" type="button">←</button>
         <div class="album-scroll" tabindex="0">
@@ -146,6 +163,7 @@
     <br />
     <section id="songs" class="section">
       <h2>Songs</h2>
+      <p>Click on a song to listen to it</p>
       <div class="album-carousel">
         <button id="song-prev" type="button">←</button>
         <div class="album-scroll" tabindex="0">
@@ -642,9 +660,12 @@
         allow="autoplay; encrypted-media"
       ></iframe>
     </dialog>
-    <br>
+    <br />
     <section id="player" class="section visible">
       <h2>Listen to Imagine Dragons</h2>
+      <p>listen to a random song</p>
+      <button id="randomSong" type="button">Random song</button>
+      <p>Or listen to the the playlist</p>
       <iframe
         data-testid="embed-iframe"
         style="border-radius: 12px"

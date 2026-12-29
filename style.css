@@ -1,5 +1,24 @@
 html {
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #ff6a2d #0e0e13;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #0e0e13;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #ff6a3d;
+  border-radius: 8px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #ff4d00;
 }
 
 body {
@@ -263,4 +282,19 @@ img {
 
 a {
   color: aliceblue;
+}
+
+#randomSong {
+  width: 130px;
+  height: 30px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: none;
+  background: #ff6a3d;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+#randomSong:hover {
+  background: #ff4d00;
 }
