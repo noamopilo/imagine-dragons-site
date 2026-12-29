@@ -75,12 +75,15 @@ section {
   flex: 0 0 calc((100% - 125px) / 6);
   scroll-snap-align: start;
   text-align: center;
+  cursor: pointer;
 }
 
 .disk {
   display: block;
-  width: 150px;
-  height: 150px;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 1 / 1;
   margin: 0 auto 10px;
   border: 4px solid #22222d;
   border-radius: 50%;
@@ -95,7 +98,7 @@ section {
 .back-to-top {
   position: fixed;
   right: 10px;
-  bottom: 20px;
+  bottom: 30px;
   z-index: 10;
   width: 44px;
   height: 44px;
@@ -108,8 +111,7 @@ section {
   font-size: 22px;
 }
 
-#album-prev,
-#album-next {
+.album-carousel button {
   width: 45px;
   height: 45px;
   border: 0;
@@ -120,8 +122,7 @@ section {
   cursor: pointer;
 }
 
-#album-prev:hover,
-#album-next:hover {
+.album-carousel button:hover {
   background: #ff4d00;
 }
 
@@ -163,3 +164,82 @@ footer {
   }
 }
 
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 16px;
+  }
+
+  section {
+    margin: 0 12px;
+    padding: 15px;
+  }
+
+  .album {
+    flex: 0 0 140px;
+  }
+
+  .disk {
+    width: 100%;
+    height: 120px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  #albumDialog[open] {
+    width: calc(100vh - 25px);
+    padding: 10px;
+  }
+
+  #albumEmbed {
+    height: 800px;
+  }
+}
+
+.section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#albumDialog {
+  border: 0;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+#albumDialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+#albumDialog[open] {
+  width: min(500px, calc(100vw - 32px));
+  max-width: 100%;
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 20px;
+  border: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #222e2adc;
+}
+
+#albumEmbed {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: min(800px, 60vh);
+  border: 0;
+  border-radius: 10px;
+}
